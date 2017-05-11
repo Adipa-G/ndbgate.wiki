@@ -1,11 +1,11 @@
 # summary One to One relationship example
 
-## Introduction ##
+## Introduction
 
 This demonstrates one to one relationship capability of the library using 2 types of different child objects.
 
-## Details ##
-### Parent class ###
+## Details 
+### Parent class
 
 	
 	    [TableInfo("parent_entity")]
@@ -24,7 +24,7 @@ This demonstrates one to one relationship capability of the library using 2 type
 	        public One2OneChildEntity ChildEntity { get; set; }
 	    }
 
-### Child Base Class###
+### Child Base Class
 
 	
 	    public abstract class One2OneChildEntity : DefaultEntity
@@ -32,7 +32,7 @@ This demonstrates one to one relationship capability of the library using 2 type
 	        public abstract string Name { get; set; }
 	    }
 
-### Child Sub Class 1###
+### Child Sub Class 1
 
 	
 	    [TableInfo("child_entity_a")]
@@ -45,7 +45,7 @@ This demonstrates one to one relationship capability of the library using 2 type
 	        public override string Name { get; set; }
 	    }
 
-### Child Sub Class 2###
+### Child Sub Class 2
 
 	
 	    [TableInfo("child_entity_b")]
@@ -58,7 +58,7 @@ This demonstrates one to one relationship capability of the library using 2 type
 	        public override string Name { get; set; }
 	    }
 
-### Testing Class###
+### Testing Class
 get the source for ExampleBase from https://github.com/Adipa-G/ndbgate/wiki/SimpleEntityExample
 
 	

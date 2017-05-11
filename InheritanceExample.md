@@ -1,9 +1,9 @@
-# Introduction#
+# Introduction
 
 This demonstrates inheritance capability of the library using 3 level inheritance structure.
 
 # Details#
-### Top class###
+### Top class
 
 	
 	    [TableInfo("top_entity")]
@@ -16,7 +16,7 @@ This demonstrates inheritance capability of the library using 3 level inheritanc
 	        public string SuperName { get; set; }
 	    }
 
-### Middle Class###
+### Middle Class
 
 	
 	    [TableInfo("middle_entity")]
@@ -26,7 +26,7 @@ This demonstrates inheritance capability of the library using 3 level inheritanc
 	        public string MiddleName { get; set; }
 	    }
 
-### Bottom Class###
+### Bottom Class
 
 	
 	    [TableInfo("bottom_entity")]
@@ -36,7 +36,7 @@ This demonstrates inheritance capability of the library using 3 level inheritanc
 	        public string SubName { get; set; }
 	    }
 
-### Testing Class###
+### Testing Class
 get the source for ExampleBase from https://github.com/Adipa-G/ndbgate/wiki/SimpleEntityExample
 
 	

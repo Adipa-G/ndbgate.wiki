@@ -1,9 +1,9 @@
-# Introduction#
+# Introduction
 
 This demonstrates one to many relationship capability of the library using 2 types of different child objects.
 
 # Details#
-### Parent class###
+### Parent class
 
 	
 	    [TableInfo("parent_entity")]
@@ -27,7 +27,7 @@ This demonstrates one to many relationship capability of the library using 2 typ
 	        public ICollection<One2ManyChildEntity> ChildEntities { get; set; }
 	    }
 
-### Child Base Class###
+### Child Base Class
 
 	
 	    public abstract class One2ManyChildEntity : DefaultEntity
@@ -35,7 +35,7 @@ This demonstrates one to many relationship capability of the library using 2 typ
 	        public abstract string Name { get; set; }
 	    }
 
-### Child Sub Class 1###
+### Child Sub Class 1
 
 	
 	    [TableInfo("child_entity_a")]
@@ -51,7 +51,7 @@ This demonstrates one to many relationship capability of the library using 2 typ
 	        public override string Name { get; set; }
 	    }
 
-### Child Sub Class 2###
+### Child Sub Class 2
 
 	
 	    [TableInfo("child_entity_b")]
@@ -67,7 +67,7 @@ This demonstrates one to many relationship capability of the library using 2 typ
 	        public override string Name { get; set; }
 	    }
 
-### Testing Class###
+### Testing Class
 get the source for ExampleBase from https://github.com/Adipa-G/ndbgate/wiki/SimpleEntityExample
 
 	
