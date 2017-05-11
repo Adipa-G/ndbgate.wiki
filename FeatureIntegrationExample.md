@@ -1,11 +1,11 @@
-# Introduction#
+# Introduction
 
 This demonstrates no of features working together, with reverse relationships and non-identifying relationships.
 
-# Details#
-### Item class###
+# Details
+### Item class
 
-
+	
 	    [TableInfo("product_item")]
 	    public abstract class Item : DefaultEntity
 	    {
@@ -16,9 +16,9 @@ This demonstrates no of features working together, with reverse relationships an
 	        public string Name { get; set; }
 	    }
 
-### Product Class###
+### Product Class
 
-
+	
 	    [TableInfo("product_product")]
 	    public class Product : Item
 	    {
@@ -29,9 +29,9 @@ This demonstrates no of features working together, with reverse relationships an
 	        public double? BulkUnitPrice { get; set; }
 	    }
 
-### Service Class###
+### Service Class
 
-
+	
 	    [TableInfo("product_service")]
 	    public class Service : Item
 	    {
@@ -39,9 +39,9 @@ This demonstrates no of features working together, with reverse relationships an
 	        public double HourlyRate { get; set; }
 	    }
 
-### Transaction Class###
+### Transaction Class
 
-
+	
 	    [TableInfo("order_transaction")]
 	    public class Transaction : DefaultEntity
 	    {
@@ -61,9 +61,9 @@ This demonstrates no of features working together, with reverse relationships an
 	        public ICollection<ItemTransaction> ItemTransactions { get; set; }
 	    }
 
-### ItemTransaction Class###
+### ItemTransaction Class
 
-
+	
 	    [TableInfo("order_item_transaction")]
 	    public class ItemTransaction : DefaultEntity
 	    {
@@ -106,9 +106,9 @@ This demonstrates no of features working together, with reverse relationships an
 	        public ICollection<ItemTransactionCharge> ItemTransactionCharges { get; set; }
 	    }
 
-### ItemTransactionCharge Class###
+### ItemTransactionCharge Class
 
-
+	
 	    [TableInfo("order_item_transaction_charge")]
 	    public class ItemTransactionCharge : DefaultEntity
 	    {
@@ -146,10 +146,10 @@ This demonstrates no of features working together, with reverse relationships an
 	        public ItemTransaction ItemTransaction { get; set; }
 	    }
 
-### Testing Class###
+### Testing Class
 get the source for ExampleBase from https://github.com/Adipa-G/ndbgate/wiki/SimpleEntityExample
 
-
+	
 	    public class ComplexExample
 	    {
 	        public const int ProductId = 43;
