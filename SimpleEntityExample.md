@@ -1,9 +1,9 @@
-#Simple Example#
+# Simple Example#
 Example is created using SQLite as the database engine. This demonstrates
 basic features like persisting, retrieval, change tracking
 
-#Details#
-###Create the entity###
+## Details ##
+### Create the entity###
 
 	
 	    [TableInfo("simple_entity")]
@@ -16,7 +16,7 @@ basic features like persisting, retrieval, change tracking
 	        public string Name { get; set; }
 	    }
 
-###Base class for examples###
+### Base class for examples###
 
 	
 	    public class ExampleBase
@@ -61,7 +61,7 @@ basic features like persisting, retrieval, change tracking
 	        }
 	    }
 
-###Class to do the operation###
+### Class to do the operation###
 	
 	
 	    public class SimpleExample

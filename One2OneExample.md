@@ -1,13 +1,13 @@
-#summary One to One relationship example
+# summary One to One relationship example
 
-= Introduction =
+## Introduction ##
 
 This demonstrates one to one relationship capability of the library using 2 types of different child objects.
 
-= Details =
-==Parent class==
-{{{
+## Details ##
+### Parent class ###
 
+	
 	    [TableInfo("parent_entity")]
 	    public class One2OneParentEntity : DefaultEntity
 	    {
@@ -23,20 +23,18 @@ This demonstrates one to one relationship capability of the library using 2 type
 	            , new[] {"parentId"}, UpdateRule = ReferentialRuleType.Restrict, DeleteRule = ReferentialRuleType.Cascade)]
 	        public One2OneChildEntity ChildEntity { get; set; }
 	    }
-}}}
 
-==Child Base Class==
-{{{
+### Child Base Class###
 
+	
 	    public abstract class One2OneChildEntity : DefaultEntity
 	    {
 	        public abstract string Name { get; set; }
 	    }
-}}}
 
-==Child Sub Class 1==
-{{{
+### Child Sub Class 1###
 
+	
 	    [TableInfo("child_entity_a")]
 	    public class One2OneChildEntityA : One2OneChildEntity
 	    {
@@ -46,11 +44,10 @@ This demonstrates one to one relationship capability of the library using 2 type
 	        [ColumnInfo(ColumnType.Varchar)]
 	        public override string Name { get; set; }
 	    }
-}}}
 
-==Child Sub Class 2==
-{{{
+### Child Sub Class 2###
 
+	
 	    [TableInfo("child_entity_b")]
 	    public class One2OneChildEntityB : One2OneChildEntity
 	    {
@@ -60,13 +57,11 @@ This demonstrates one to one relationship capability of the library using 2 type
 	        [ColumnInfo(ColumnType.Varchar)]
 	        public override string Name { get; set; }
 	    }
-}}}
 
-==Testing Class==
+### Testing Class###
 get the source for ExampleBase from https://github.com/Adipa-G/ndbgate/wiki/SimpleEntityExample
 
-{{{
-
+	
 	    public class One2OneExample
 	    {
 	        public const int IdA = 43;
@@ -177,4 +172,3 @@ get the source for ExampleBase from https://github.com/Adipa-G/ndbgate/wiki/Simp
 	            ExampleBase.CloseDb();
 	        }
 	    }
-}}}
