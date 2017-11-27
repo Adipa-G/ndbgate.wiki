@@ -29,19 +29,19 @@ To enable greater flexibility DbGate offers expression builders so that custom e
 
     //simple between using expression builder
     <section restriction>Expr.Build()
-        .Field(typeof(Entity), "Id").Between().Values(ColumnType.Integer,35,55)
+        .Field<Entity>(f => f.Id).Between().Values(ColumnType.Integer,35,55)
 
     //complex condition using expression builder
    <section restriction>Expr.Build()
         .And
         (
             <section restriction>Expr.Build()
-                .Field(typeof(Entity), "Id").in().values(ColumnType.Integer, 35, 55)
+                .Field<Entity>(f => f.Id).in().values(ColumnType.Integer, 35, 55)
             ,<section restriction>Expr.build()
-                .Field(typeof(Entity), "Id").eq().value(ColumnType.Integer, 55)
+                .Field<Entity>(f => f.Id).eq().value(ColumnType.Integer, 55)
         )
         .Or()
-        .Field(typeof(Entity), "Id").eq().value(ColumnType.Integer,45)
+        .Field<Entity>(f => f.Id).eq().value(ColumnType.Integer,45)
 
 ## Supported Expressions ##
   * Field -> denotes a field of an entity
@@ -67,11 +67,11 @@ To enable greater flexibility DbGate offers expression builders so that custom e
 
 All the expression types cannot be combined as desired, it has to form a logical expression in order to achieve a valid output
 
-    .Field(typeof(Entity), "Id").Sum().Ge.Value(ColumnType.Integer, 55)
+    .Field<Entity>(f => f.Id).Sum().Ge.Value(ColumnType.Integer, 55)
 	
 is a valid expression while
 
-    .Field(typeof(Entity), "Id").Sum().Ge.Field(typeof(Entity), "id2")
+    .Field<Entity>(f => f.Id).Sum().Ge.Field(typeof(Entity), "id2")
 	
 is not
 
