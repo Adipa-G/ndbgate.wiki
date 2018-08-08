@@ -56,8 +56,12 @@ This demonstrates no of features working together, with reverse relationships an
 	        [ColumnInfo(ColumnType.Varchar)]
 	        public string Name { get; set; }
 	
-	        [ForeignKeyInfo("tx2item_tx", typeof (ItemTransaction), new[] {"transactionId"}, new[] {"transactionId"}
-	            , UpdateRule = ReferentialRuleType.Restrict, DeleteRule = ReferentialRuleType.Cascade)]
+	        [ForeignKeyInfo("tx2item_tx",
+	            typeof (ItemTransaction),
+	            new[] {"transactionId"},
+	            new[] {"transactionId"},
+	            UpdateRule = ReferentialRuleType.Restrict,
+	            DeleteRule = ReferentialRuleType.Cascade)]
 	        public ICollection<ItemTransaction> ItemTransactions { get; set; }
 	    }
 
@@ -87,18 +91,29 @@ This demonstrates no of features working together, with reverse relationships an
 	        [ColumnInfo(ColumnType.Integer)]
 	        public int ItemId { get; set; }
 	
-	        [ForeignKeyInfo("item_tx2item", typeof (Item), new[] {"itemId"}, new[] {"itemId"}
-	            , NonIdentifyingRelation = true, UpdateRule = ReferentialRuleType.Restrict,
+	        [ForeignKeyInfo("item_tx2item", 
+	            typeof (Item),
+	            new[] {"itemId"},
+	            new[] {"itemId"},
+	            NonIdentifyingRelation = true,
+	            UpdateRule = ReferentialRuleType.Restrict,
 	            DeleteRule = ReferentialRuleType.Cascade)]
 	        public Item Item { get; set; }
 	
-	        [ForeignKeyInfo("item_tx2tx_rev", typeof (Transaction), new[] {"transactionId"}, new[] {"transactionId"}
-	            , ReverseRelation = true, UpdateRule = ReferentialRuleType.Restrict,
+	        [ForeignKeyInfo("item_tx2tx",
+	            typeof (Transaction),
+	            new[] {"transactionId"},
+	            new[] {"transactionId"},
+	            ReverseRelation = true,
+	            UpdateRule = ReferentialRuleType.Restrict,
 	            DeleteRule = ReferentialRuleType.Cascade)]
 	        public Transaction Transaction { get; set; }
 	
-	        [ForeignKeyInfo("item_tx2tx_chg", typeof (ItemTransactionCharge), new[] {"transactionId", "indexNo"},
-	            new[] {"transactionId", "indexNo"}, UpdateRule = ReferentialRuleType.Restrict,
+	        [ForeignKeyInfo("item_tx2tx_chg", 
+	            typeof (ItemTransactionCharge),
+	            new[] {"transactionId", "indexNo"},
+	            new[] {"transactionId", "indexNo"},
+	            UpdateRule = ReferentialRuleType.Restrict,
 	            DeleteRule = ReferentialRuleType.Cascade)]
 	        public ICollection<ItemTransactionCharge> ItemTransactionCharges { get; set; }
 	    }
@@ -131,14 +146,21 @@ This demonstrates no of features working together, with reverse relationships an
 	        [ColumnInfo(ColumnType.Varchar)]
 	        public string ChargeCode { get; set; }
 	
-	        [ForeignKeyInfo("item_tx_charge2tx_rev", typeof (Transaction), new[] {"transactionId"}, new[] {"transactionId"}
-	            , ReverseRelation = true, UpdateRule = ReferentialRuleType.Restrict,
+	        [ForeignKeyInfo("item_tx_charge2tx",
+	            typeof (Transaction),
+	            new[] {"transactionId"},
+	            new[] {"transactionId"},
+	            ReverseRelation = true,
+	            UpdateRule = ReferentialRuleType.Restrict,
 	            DeleteRule = ReferentialRuleType.Cascade)]
 	        public Transaction Transaction { get; set; }
 	
-	        [ForeignKeyInfo("item_tx_charge2tx_item_rev", typeof (ItemTransaction), new[] {"transactionId", "indexNo"},
-	            new[] {"transactionId", "indexNo"}
-	            , ReverseRelation = true, UpdateRule = ReferentialRuleType.Restrict,
+	        [ForeignKeyInfo("item_tx_charge2tx_item",
+	            typeof (ItemTransaction),
+	            new[] {"transactionId", "indexNo"},
+	            new[] {"transactionId", "indexNo"},
+	            ReverseRelation = true,
+	            UpdateRule = ReferentialRuleType.Restrict,
 	            DeleteRule = ReferentialRuleType.Cascade)]
 	        public ItemTransaction ItemTransaction { get; set; }
 	    }

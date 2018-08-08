@@ -20,10 +20,18 @@ This demonstrates one to many relationship capability of the library using 2 typ
 	        [ColumnInfo(ColumnType.Varchar)]
 	        public string Name { get; set; }
 	
-	        [ForeignKeyInfo("parent2childA", typeof (One2ManyChildEntityA), new[] {"id"}
-	            , new[] {"parentId"}, UpdateRule = ReferentialRuleType.Restrict, DeleteRule = ReferentialRuleType.Cascade)]
-	        [ForeignKeyInfo("parent2childB", typeof (One2ManyChildEntityB), new[] {"id"}
-	            , new[] {"parentId"}, UpdateRule = ReferentialRuleType.Restrict, DeleteRule = ReferentialRuleType.Cascade)]
+	        [ForeignKeyInfo("parent2childA",
+	            typeof (One2ManyChildEntityA),
+	            new[] {"id"},
+	            new[] {"parentId"},
+	            UpdateRule = ReferentialRuleType.Restrict,
+	            DeleteRule = ReferentialRuleType.Cascade)]
+	        [ForeignKeyInfo("parent2childB",
+	            typeof (One2ManyChildEntityB),
+	            new[] {"id"},
+	            new[] {"parentId"}, 
+	            UpdateRule = ReferentialRuleType.Restrict,
+	            DeleteRule = ReferentialRuleType.Cascade)]
 	        public ICollection<One2ManyChildEntity> ChildEntities { get; set; }
 	    }
 
